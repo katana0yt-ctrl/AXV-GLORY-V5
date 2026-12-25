@@ -26,9 +26,6 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Extract AXV Project
         run: |
           unzip -q AXV_GLORY_V5_GitHub_Actions.zip -d unpacked
