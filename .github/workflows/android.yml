@@ -1,0 +1,45 @@
+name: Build AXV GLORY V5 APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'AXV_GLORY_V5_GitHub_Actions.zip'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract AXV Project
+        run: |
+          unzip -q AXV_GLORY_V5_GitHub_Actions.zip -d unpacked
+
+      - name: Build APK
+        run: |
+          cd unpacked/AXV_GLORY_V5_Android
+          gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AXV-GLORY-V5-APK
+          path: unpacked/AXV_GLORY_V5_Android/app/build/outputs/apk/debug/app-debug.apk
